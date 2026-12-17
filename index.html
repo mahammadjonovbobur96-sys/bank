@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bank</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:var(--tg-theme-bg-color,#f1f4fa);--tx:var(--tg-theme-text-color,#14213d);--hint:var(--tg-theme-hint-color,#74809a);--card:var(--tg-theme-secondary-bg-color,#fff);--btn:var(--tg-theme-button-color,#6d4aff);--btx:var(--tg-theme-button-text-color,#fff)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:14px 14px 88px;background:var(--bg);color:var(--tx);font:16px system-ui,sans-serif}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#6d4aff,#16c1a5);color:#fff;display:grid;place-items:center;font-weight:700}
+.hint{color:var(--hint);font-size:13px}
+.hero{background:linear-gradient(135deg,#2b1e6b,#6d4aff 60%,#16c1a5);color:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 8px 24px #6d4aff44}
+.hero .hint{color:#ffffffbb}.hero h1{margin:4px 0 16px;font-size:34px}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.acts button{background:#ffffff26;border:0;color:#fff;border-radius:14px;padding:11px 2px;font-size:12px}
+.acts span{display:block;font-size:20px;margin-bottom:3px}
+.cb{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;margin-top:12px}
+.cb button{border:0;border-radius:10px;background:var(--btn);color:var(--btx);padding:8px 12px}
+h2{font-size:18px;margin:22px 0 8px;display:flex;justify-content:space-between;align-items:center}
+h2 button{border:0;border-radius:10px;background:var(--btn);color:var(--btx);padding:6px 12px;font-size:14px}
+.ac{border-radius:18px;padding:16px;color:#fff;margin:10px 0}
+.g0{background:linear-gradient(135deg,#0f9d74,#34d399)}.g1{background:linear-gradient(135deg,#2563eb,#60a5fa)}.g2{background:linear-gradient(135deg,#ea580c,#fbbf24)}
+.ac .r{display:flex;justify-content:space-between;align-items:center}.ac b{font-size:24px;display:block;margin:6px 0 10px}
+.ac .n{background:#00000024;border-radius:10px;padding:8px 10px;font:14px monospace;letter-spacing:1px}
+.mini{display:flex;gap:8px;margin-top:10px}.mini button{flex:1;border:0;border-radius:10px;padding:9px;background:#ffffff33;color:#fff;font-size:13px}
+.row{background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
+.empty{color:var(--hint);padding:14px;text-align:center;border:1px dashed #8886;border-radius:14px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:8px 0 calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0002;z-index:2}
+nav button{flex:1;border:0;background:none;color:var(--hint);font-size:12px}nav button.on{color:var(--btn);font-weight:700}nav span{display:block;font-size:20px}
+.fab{position:fixed;right:14px;bottom:78px;border:0;border-radius:24px;padding:12px 16px;background:linear-gradient(135deg,#6d4aff,#9333ea);color:#fff;font-weight:700;box-shadow:0 6px 18px #6d4aff66;z-index:3}
+.sh{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;z-index:5}.sh.open{display:flex}
+.box{width:100%;max-height:90vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.box h3{margin:0 0 8px}input,select{width:100%;padding:13px;margin:5px 0;border-radius:12px;border:1px solid #8884;background:var(--card);color:var(--tx);font-size:16px}
+.go{width:100%;padding:14px;margin-top:8px;border:0;border-radius:14px;background:var(--btn);color:var(--btx);font-size:17px}.go:disabled{opacity:.5}
+#msg{min-height:22px;margin-top:8px;text-align:center}.err{color:#e53935}.okk{color:#16a34a}.hidden{display:none}
+#chat{max-height:40vh;overflow:auto}.bub{max-width:85%;padding:9px 12px;border-radius:14px;margin:6px 0;white-space:pre-wrap;font-size:15px;background:var(--card)}.me{background:var(--btn);color:var(--btx);margin-left:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{border:1px solid #8886;background:none;color:var(--tx);border-radius:14px;padding:6px 10px;font-size:13px}
+</style></head><body>
+<div id="v1">
+ <div class="top"><div class="av" id="av">?</div><div><b id="nm">Bank</b><div class="hint">Mini bank · 🛡 PIN himoyasi</div></div></div>
+ <div class="hero"><div class="hint">Umumiy balans</div><h1 id="total">0 so'm</h1>
+  <div class="acts"><button data-k="qoyish"><span>➕</span>Qo'yish</button><button data-k="yechish"><span>➖</span>Yechish</button><button data-k="otkazma"><span>↔️</span>O'tkazma</button><button data-k="tolov"><span>🧾</span>To'lovlar</button></div></div>
+ <div class="cb"><span>🎁 Keshbek: <b id="cbv">0 so'm</b></span><button id="cbb">Hisobga o'tkazish</button></div>
+ <h2>Mening hisoblarim <button id="newacc">+ Hisob</button></h2><div id="list"></div>
+ <h2>So'nggi amallar</h2><div id="hist"></div>
+</div>
+<div id="v2" class="hidden">
+ <div class="top"><div class="av" id="av2">?</div><div><b id="nm2"></b><div class="hint" id="uid"></div></div></div>
+ <div class="row">Hisoblar soni: <b id="cnt">0</b></div><div class="row">Jami balans: <b id="tot2"></b></div>
+ <div class="row">2 bosqichli himoya: <b id="pst"></b></div>
+ <button class="go" id="pinb">PIN o'rnatish</button>
+ <div class="hint" style="margin-top:14px">Yechish, o'tkazma va to'lov uchun Telegram shaxsingiz va PIN-kod kerak. Ma'lumotlar shifrlangan holda saqlanadi, karta raqamining faqat oxirgi 4 tasi. 5 marta xato kiritilsa, 5 daqiqaga bloklanadi. To'lovlar demo: haqiqiy pul harakati yo'q.</div>
+</div>
+<nav><button class="on" data-v="v1"><span>🏠</span>Asosiy</button><button data-v="v2"><span>👤</span>Profil</button></nav>
+<button class="fab" id="fab">🤖 Bankir</button>
+<div class="sh" id="sh"><div class="box"><h3 id="ttl"></h3>
+ <input id="ism" placeholder="Egasining ismi" maxlength="50"><select id="from"></select>
+ <input id="to" type="number" inputmode="numeric" placeholder="Qaysi hisobga (raqam)">
+ <select id="cat"><option value="mobil">📱 Mobil aloqa</option><option value="elektr">⚡ Elektr energiyasi</option><option value="gaz">🔥 Tabiiy gaz</option><option value="internet">🌐 Internet</option></select>
+ <select id="prov"></select><div class="hint" id="rate"></div>
+ <input id="num" type="number" inputmode="numeric" placeholder="Telefon yoki abonent raqami">
+ <input id="summa" type="number" inputmode="numeric" min="0" placeholder="Summa">
+ <input id="pin2" type="password" inputmode="numeric" maxlength="4" placeholder="Yangi PIN (4 raqam)">
+ <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-kod">
+ <button class="go" id="go">Bajarish</button><div id="msg"></div></div></div>
+<div class="sh" id="ch"><div class="box"><h3>🤖 Bankir yordamchi</h3><div class="hint">Qoidalarga asoslangan yordamchi, sun'iy intellekt modeli emas.</div>
+ <div id="chat"></div>
+ <div class="chips"><button>Balansim qancha?</button><button>Keshbek</button><button>Qancha sarfladim?</button><button>Firibgarlikdan qanday himoyalanaman?</button></div>
+ <input id="q" placeholder="Savolingiz..."><button class="go" id="ask">Yuborish</button></div></div>
+<script>
+const tg=Telegram.WebApp;tg.ready();tg.expand();
+const $=i=>document.getElementById(i),U=(tg.initDataUnsafe||{}).user||{};
+const name=[U.first_name,U.last_name].filter(Boolean).join(' ')||'Foydalanuvchi';
+['nm','nm2'].forEach(i=>$(i).textContent=name);['av','av2'].forEach(i=>$(i).textContent=name[0].toUpperCase());$('uid').textContent='Telegram ID: '+(U.id||'—');
+let S={accounts:[],cashback:0,has_pin:false,tx:[],providers:{},rates:{}},kind='ochish';
+const fmt=n=>n.toLocaleString('ru-RU')+" so'm",say=m=>(tg.showAlert||alert)(m);
+const TT={ochish:'Yangi hisob ochish',qoyish:"Pul qo'yish",yechish:'Pul yechish',otkazma:"O'tkazma",tolov:"To'lovlar (demo)",setpin:'PIN-kod'};
+const FIELDS={ochish:['ism','summa'],qoyish:['from','summa'],yechish:['from','summa','pin'],otkazma:['from','to','summa','pin'],tolov:['from','cat','prov','num','summa','pin'],setpin:['pin2','pin']};
+const IDS=['ism','from','to','cat','prov','num','summa','pin','pin2'];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function api(p,x={}){const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,...x})});
+ if(!r.ok)throw Error(r.status==401?'Ilovani Telegram ichida oching':'Server xatosi');return r.json()}
+function msg(m,ok){$('msg').textContent=m;$('msg').className=ok?'okk':'err'}
+function render(){
+ const sum=S.accounts.reduce((s,a)=>s+a.balans,0);$('total').textContent=fmt(sum);$('tot2').textContent=fmt(sum);$('cnt').textContent=S.accounts.length;
+ $('cbv').textContent=fmt(S.cashback);$('cbb').classList.toggle('hidden',!S.cashback);
+ $('pst').textContent=S.has_pin?'yoqilgan ✅':"o'chiq ⚠️";$('pinb').textContent=S.has_pin?"PIN ni o'zgartirish":"PIN o'rnatish";
+ const l=$('list');l.replaceChildren();
+ if(!S.accounts.length)l.append(el('div','empty',"Hali hisob yo'q — «+ Hisob» ni bosing"));
+ S.accounts.forEach((a,i)=>{const c=el('div','ac g'+i%3),r=el('div','r'),nn=el('b',null,a.ism);nn.style.fontSize='17px';r.append(nn,el('span','hint','№ '+a.id));
+  const m=el('div','mini'),p=el('button',null,"➕ To'ldirish"),y=el('button',null,'➖ Yechish');
+  p.onclick=()=>openSh('qoyish',a.id);y.onclick=()=>openSh('yechish',a.id);m.append(p,y);
+  c.append(r,el('b',null,fmt(a.balans)),el('div','n',a.card),m);l.append(c)});
+ const h=$('hist');h.replaceChildren();if(!S.tx.length)h.append(el('div','empty',"Hozircha amal yo'q"));
+ S.tx.forEach(x=>h.append(el('div','row',new Date(x.t*1000).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+x.text)));
+ const s=$('from');s.replaceChildren();S.accounts.forEach(a=>{const o=el('option',null,a.id+' ('+a.ism+')');o.value=a.id;s.append(o)})}
+function fillProv(){const c=$('cat').value,p=$('prov');p.replaceChildren();(S.providers[c]||[]).forEach(x=>{const o=el('option',null,x);o.value=x;p.append(o)});
+ $('rate').textContent='Keshbek: '+((S.rates[c]||0)/10)+'%'}
+function openSh(k,id){kind=k;if(k!='ochish'&&k!='setpin'&&!S.accounts.length){say("Avval hisob oching");return}
+ $('ttl').textContent=TT[k];msg('');render();
+ IDS.forEach(i=>$(i).classList.toggle('hidden',!FIELDS[k].includes(i)));
+ if(k=='setpin'&&!S.has_pin)$('pin').classList.add('hidden');
+ $('pin').placeholder=k=='setpin'?'Eski PIN':'PIN-kod';$('summa').placeholder=k=='ochish'?"Boshlang'ich summa":'Summa';
+ if(id)$('from').value=id;fillProv();$('sh').classList.add('open')}
+document.querySelectorAll('.sh').forEach(s=>s.onclick=e=>{if(e.target==s)s.classList.remove('open')});
+document.querySelectorAll('.acts button').forEach(b=>b.onclick=()=>openSh(b.dataset.k));
+$('cat').onchange=fillProv;$('newacc').onclick=()=>openSh('ochish');$('pinb').onclick=()=>openSh('setpin');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ ['v1','v2'].forEach(v=>$(v).classList.toggle('hidden',v!=b.dataset.v))});
+$('cbb').onclick=async()=>{try{const r=await api('/api/do',{kind:'keshbek',args:[S.accounts[0].id]});Object.assign(S,r);render();say(r.msg)}catch(e){say(e.message)}};
+$('go').onclick=async()=>{const v=i=>$(i).value.trim(),f=v('from');
+ const A={ochish:[$('ism').value,v('summa')],qoyish:[f,v('summa')],yechish:[f,v('summa')],otkazma:[f,v('to'),v('summa')],
+  tolov:[f,v('cat'),v('prov'),v('num'),v('summa')],setpin:[v('pin2'),v('pin')]}[kind];
+ $('go').disabled=true;
+ try{const r=await api('/api/do',{kind,args:A,pin:v('pin')});Object.assign(S,r);msg(r.msg,r.ok);tg.HapticFeedback.notificationOccurred(r.ok?'success':'error');
+  if(r.ok){['summa','pin','pin2','num','to'].forEach(i=>$(i).value='');render();setTimeout(()=>$('sh').classList.remove('open'),900)}}
+ catch(e){msg(e.message,false)}$('go').disabled=false};
+function bub(t,c){const b=el('div','bub '+c,t);$('chat').append(b);$('chat').scrollTop=1e9}
+async function ask(q){if(!q.trim())return;bub(q,'me');$('q').value='';
+ try{bub((await api('/api/do',{kind:'ai',args:[q]})).msg,'')}catch(e){bub(e.message,'')}}
+$('fab').onclick=()=>{if(!$('chat').children.length)bub("Salom! Balans, keshbek, xarajat yoki xavfsizlik haqida so'rang.",'');$('ch').classList.add('open')};
+$('ask').onclick=()=>ask($('q').value);document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>ask(b.textContent));
+api('/api/state').then(r=>{Object.assign(S,r);render()}).catch(e=>{render();$('hist').replaceChildren(el('div','row err',e.message))});
+</script></body></html>

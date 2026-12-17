@@ -1,0 +1,5 @@
+.env
+bank.json
+audit.log
+*.tmp
+__pycache__/
